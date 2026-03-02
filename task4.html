@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Array of Objects</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f2f2;
+            text-align: center;
+            margin-top: 40px;
+        }
+
+        .container {
+            width: 500px;
+            margin: auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            color: #333;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 8px;
+        }
+
+        th {
+            background-color: #4CAF50;
+            color: white;
+        }
+
+        .result {
+            margin-top: 20px;
+            font-weight: bold;
+        }
+
+        .topper {
+            color: green;
+        }
+
+        .average {
+            color: blue;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Student Details</h2>
+    <div id="output"></div>
+</div>
+
+<script>
+
+    // 1. Create array of 3 student objects
+    let students = [
+        { name: "Alice", marks: 85 },
+        { name: "Bob", marks: 92 },
+        { name: "Charlie", marks: 78 }
+    ];
+
+    let total = 0;
+    let topper = students[0];
+
+    // Start building HTML output
+    let html = "<table>";
+    html += "<tr><th>Name</th><th>Marks</th></tr>";
+
+    // 2. Loop over array of objects
+    for (let i = 0; i < students.length; i++) {
+        html += "<tr>";
+        html += "<td>" + students[i].name + "</td>";
+        html += "<td>" + students[i].marks + "</td>";
+        html += "</tr>";
+
+        total += students[i].marks;
+
+        // 4. Find topper
+        if (students[i].marks > topper.marks) {
+            topper = students[i];
+        }
+    }
+
+    html += "</table>";
+
+    // 3. Calculate average
+    let average = total / students.length;
+
+    // Display results
+    html += "<div class='result average'>Average Marks: " + average.toFixed(2) + "</div>";
+    html += "<div class='result topper'>Topper: " + topper.name + 
+            " (" + topper.marks + " marks)</div>";
+
+    document.getElementById("output").innerHTML = html;
+
+</script>
+
+</body>
+</html>

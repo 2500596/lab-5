@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Array Operations</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin-top: 50px;
+            background-color: #f4f4f4;
+        }
+
+        .container {
+            background: white;
+            padding: 20px;
+            width: 400px;
+            margin: auto;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            color: #333;
+        }
+
+        button {
+            padding: 8px 15px;
+            margin-top: 10px;
+            cursor: pointer;
+        }
+
+        .result {
+            margin-top: 15px;
+            text-align: left;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>Array Operations</h2>
+        <button onclick="performOperations()">Show Results</button>
+
+        <div class="result" id="output"></div>
+    </div>
+
+    <script>
+        function performOperations() {
+
+            // 1. Create array of 6 numbers
+            let numbers = [12, 5, 8, 20, 3, 15];
+
+            // 2. Calculate sum
+            let sum = 0;
+            for (let i = 0; i < numbers.length; i++) {
+                sum += numbers[i];
+            }
+
+            // 3. Find largest number
+            let largest = numbers[0];
+            for (let i = 1; i < numbers.length; i++) {
+                if (numbers[i] > largest) {
+                    largest = numbers[i];
+                }
+            }
+
+            // 4. Reverse array
+            let reversed = [...numbers].reverse();
+
+            // 5. Display results on web page
+            document.getElementById("output").innerHTML =
+                "<p><strong>Original Array:</strong> " + numbers.join(", ") + "</p>" +
+                "<p><strong>Sum:</strong> " + sum + "</p>" +
+                "<p><strong>Largest Number:</strong> " + largest + "</p>" +
+                "<p><strong>Reversed Array:</strong> " + reversed.join(", ") + "</p>";
+        }
+    </script>
+
+</body>
+</html>

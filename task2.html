@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Number Checker</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin-top: 50px;
+        }
+
+        input {
+            padding: 8px;
+            width: 200px;
+        }
+
+        button {
+            padding: 8px 15px;
+            margin-top: 10px;
+            cursor: pointer;
+        }
+
+        #result {
+            margin-top: 20px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Number Checker</h2>
+
+    <input type="number" id="number" placeholder="Enter a number">
+    <br>
+    <button onclick="checkNumber()">Check</button>
+
+    <div id="result"></div>
+
+    <script>
+        function checkNumber() {
+            let num = document.getElementById("number").value;
+            let resultDiv = document.getElementById("result");
+
+            // Check if input is empty
+            if (num === "") {
+                alert("Please enter a number!");
+                resultDiv.innerHTML = "";
+                return;
+            }
+
+            num = parseInt(num);
+
+            let evenOdd = (num % 2 === 0) ? "Even" : "Odd";
+            let sign = "";
+
+            if (num > 0) {
+                sign = "Positive";
+                resultDiv.style.color = "green";
+            } 
+            else if (num < 0) {
+                sign = "Negative";
+                resultDiv.style.color = "red";
+            } 
+            else {
+                sign = "Zero";
+                resultDiv.style.color = "black";
+            }
+
+            resultDiv.innerHTML = 
+                "Number is " + evenOdd + " and " + sign + ".";
+        }
+    </script>
+
+</body>
+</html>
